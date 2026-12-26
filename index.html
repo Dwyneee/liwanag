@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+    <title>Liwanag</title>
+    <link href="/style.css" rel="stylesheet"/>
+    <link href="/ui.css" rel="stylesheet"/>
+    <link href="/welcome.css" rel="stylesheet"/>
+    <link href="/polish.css" rel="stylesheet"/>
+    <link href="/opening.css" rel="stylesheet"/>
+    <link href="/music.css" rel="stylesheet"/>
+  </head>
+  <body>
+    <!-- Main page -->
+    <main>
+      <section id="card">
+        <h1 id="title">Light up someone’s 2027</h1>
+        <small id="made"></small>
+        <hr class="card-part-2"/>
+        <b id="total"></b>
+        <div id="when"></div>
+        <button id="link">Invite someone to light it</button>
+        <label class="card-part-4">
+          My lantern color
+          <input id="mine" type="color" value="#d9779b"/>
+        </label>
+        <button id="code">Show my lantern key</button>
+        <div aria-hidden="true" class="card-part-7"></div>
+        <div aria-hidden="true" class="card-part-8"></div>
+      </section>
+      <h2 hidden="" id="hello"></h2>
+      <div id="time"></div>
+      <p aria-live="polite" id="note">Lanterns open at midnight, Philippine time.</p>
+      <div id="sky"></div>
+      <div id="bar">
+        <button id="add">See friend’s page</button>
+        <button hidden="" id="owner">I’m the owner</button>
+        <button id="next">Next lantern</button>
+        <button id="see">Opened letters</button>
+        <button id="test">Preview midnight</button>
+      </div>
+    </main>
+    <!-- Fireworks and pop-up windows -->
+    <canvas id="fx">
+    </canvas>
+    <dialog id="who">
+      <h2>Create your lantern sky</h2>
+      <label>
+        Your name
+        <input id="me" maxlength="30"/>
+      </label>
+      <button id="make_sky">Create my lantern</button>
+      <hr/>
+      <label>
+        Already have a sky? Enter your key
+        <input autocomplete="off" id="key" maxlength="6"/>
+      </label>
+      <button id="unlock">Open my sky</button>
+      <p aria-live="polite" id="wrong"></p>
+    </dialog>
+    <div id="flyer"></div>
+    <dialog id="make">
+      <div id="s1">
+        <h2>Decorate your lantern</h2>
+        <div class="big" id="prev"></div>
+        <div id="opts"></div>
+        <button id="rand">Surprise me</button>
+        <button id="go">Write message</button>
+      </div>
+      <div hidden="" id="s2">
+        <h2>Write your message</h2>
+        <label>
+          From?
+          <input id="n" maxlength="40"/>
+        </label>
+        <label>
+          A 2026 moment I’ll always keep
+          <textarea id="a" rows="3"></textarea>
+        </label>
+        <label>
+          What would be your message?
+          <textarea id="b" rows="5"></textarea>
+        </label>
+        <label>
+          What would be your new year resolution to him/her?
+          <textarea id="c" rows="3"></textarea>
+        </label>
+        <label>
+          Choose a song that reminds you of them, or matches your message
+          <input id="q" placeholder="Try a warm or heartfelt song"/>
+        </label>
+        <div id="hits"></div>
+        <div id="chosen"></div>
+        <div aria-live="polite" id="count">0 / 4,000 characters</div>
+        <button id="prevStep">Back to design</button>
+        <button id="send">Release lantern</button>
+      </div>
+      <button id="cancel">Close</button>
+    </dialog>
+    <dialog id="read">
+      <div class="big" id="art"></div>
+      <div id="letter"></div>
+      <button id="more">Next lantern</button>
+      <button id="shut">Close letter</button>
+    </dialog>
+    <dialog id="all">
+      <h2>Opened letters</h2>
+      <div id="names"></div>
+      <button id="back">Close</button>
+    </dialog>
+    <!-- Scripts: keep this order -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/database.js"></script>
+    <script src="/app.js"></script>
+    <script src="/real.js"></script>
+    <script src="/ui.js"></script>
+    <script src="/welcome.js"></script>
+    <script src="/polish.js"></script>
+    <script src="/opening.js"></script>
+    <script src="/music.js"></script>
+  </body>
+</html>

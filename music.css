@@ -1,0 +1,39 @@
+/* ===== Background music lantern button ===== */
+.top-pair { display: flex; gap: 8px; flex: none; }
+.sound { display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid #ffffff2e; border-radius: 50%; background: #16143acc; }
+#make button.sound svg, .sound svg { width: 26px; height: 30px; }
+.sound .body { fill: #ffffff14; stroke: #c5cdea; stroke-width: 1.5; }
+.sound .rim { fill: none; stroke: #c5cdea; stroke-width: 2; stroke-linecap: round; }
+.sound .bars { fill: #c5cdea; }
+.sound .bars rect { transform-box: fill-box; transform-origin: center; transform: scaleY(.35); }
+.sound .slash { stroke: #ff9d94; stroke-width: 2.5; stroke-linecap: round; }
+.sound.playing { border-color: #ffd166; box-shadow: 0 0 10px #ffd16640; }
+.sound.playing .body { fill: #f58a2e; stroke: #ffd166; }
+.sound.playing .rim { stroke: #ffd166; }
+.sound.playing .bars { fill: #fff6c4; }
+.sound.playing .bars rect { animation: beat .66s ease-in-out infinite alternate; }
+.sound.playing .bars rect:nth-child(2) { animation-delay: -.45s; }
+.sound.playing .bars rect:nth-child(3) { animation-delay: -.2s; }
+.sound.playing .slash { display: none; }
+@keyframes beat { to { transform: scaleY(1); } }
+.sound.on-welcome { display: none; position: fixed; top: 20px; right: 64px; z-index: 6; }
+body:has(#welcome) .sound.on-welcome { display: grid; }
+.sound.floating { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 6; }
+#make .sound.in-maker { position: absolute; top: 10px; left: 10px; z-index: 2; width: 38px; height: 38px; }
+/* same size as the ? button */
+.sound.on-welcome, .sound.floating, #make .sound.in-maker { width: 30px; height: 30px; }
+#make button.sound.on-welcome svg, .sound.on-welcome svg, .sound.floating svg, #make .sound.in-maker svg { width: 18px; height: 21px; }
+@media (prefers-reduced-motion: reduce) { .sound .bars rect { transform: scaleY(.8); } }
+/* slightly smaller header buttons */
+#top #dots, .sound.in-header { width: 36px; height: 36px; }
+.sound.in-header svg { width: 21px; height: 24px; }
+
+/* ===== Now playing pop-up ===== */
+.now { position: fixed; inset: auto; top: calc(72px + env(safe-area-inset-top, 0px)); left: 50%; margin: 0; z-index: 7; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 90vw; padding: 10px 20px 10px 16px; border: 1px solid #ffd16655; border-radius: 30px; background: #16143af2; color: #fff4dc; text-align: left; pointer-events: none; opacity: 0; translate: -50% -18px; scale: .92; transition: opacity .5s, translate .5s, scale .5s; }
+.now.show { opacity: 1; translate: -50% 0; scale: 1; }
+.now small { display: block; font-size: 11px; color: #c5cdea; }
+.now b { font-size: 14px; }
+.now .eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+.now .eq i { width: 4px; height: 100%; border-radius: 2px; background: #ffd166; transform-origin: bottom; animation: beat .6s ease-in-out infinite alternate; transform: scaleY(.35); }
+.now .eq i:nth-child(2) { animation-delay: -.4s; }
+.now .eq i:nth-child(3) { animation-delay: -.2s; }
